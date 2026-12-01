@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安逸成都——成都文旅宣传</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+        body {
+            background: #FBF7F0;
+            color: #2b3a38;
+            line-height: 1.6;
+        }
+        a { text-decoration: none; }
+        ul { list-style: none; }
+        img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* 顶部导航 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 6%;
+            background: #008B74;
+            color: #fff;
+            position: sticky; top: 0; z-index: 10;
+        }
+        .logo { font-size: 22px; font-weight: 700; letter-spacing: 2px; }
+        .nav-list {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-list a { font-size: 15px; padding: 6px 2px; color:#fff; }
+        .nav-list a:hover { color: #FFD9B8; }
+
+        /* Banner */
+        .banner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 420px;
+            background: linear-gradient(rgba(0,80,66,.45), rgba(0,80,66,.45)),
+                        url("https://picsum.photos/seed/chengdu/1600/900") center / cover no-repeat;
+            color: #fff; text-align: center;
+        }
+        .banner-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding: 0 20px;
+        }
+        .banner-text h1 { font-size: 44px; letter-spacing: 8px; }
+        .banner-text p { font-size: 17px; opacity: .95; }
+
+        .section { padding: 60px 6%; }
+        .section-title {
+            font-size: 28px; color: #008B74; text-align: center;
+            margin-bottom: 36px;
+        }
+        .section-title::after {
+            content: ""; display: block; width: 56px; height: 4px;
+            border-radius: 2px; background: #F27C38; margin: 10px auto 0;
+        }
+
+        /* 卡片容器 */
+        .card-list {
+            display: flex;
+            flex-flow: row wrap;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .card {
+            flex: 0 0 260px;
+            background: #fff; border-radius: 18px; overflow: hidden;
+            box-shadow: 0 6px 16px rgba(0,0,0,.08);
+            transition: all .3s ease; cursor: pointer;
+            display: flex; flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0,139,116,.18);
+        }
+        .card img { height: 200px; }
+        .card-text {
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; gap: 8px; padding: 18px;
+        }
+        .card-text h3 { font-size: 20px; color: #008B74; }
+        .card-text p { color: #666; line-height: 1.7; font-size: 14px; }
+        .food-card { border-top: 3px solid #F27C38; }
+        .food-card .card-text h3 { color: #F27C38; }
+
+        .slogan {
+            display: flex; justify-content: center; align-items: center;
+            padding: 56px 6%; background: #E8F4F1; text-align: center;
+        }
+        .slogan p { font-size: 20px; color: #0f5f50; max-width: 760px; }
+
+        .footer {
+            display: flex; justify-content: space-around; align-items: center;
+            flex-wrap: wrap; gap: 24px; padding: 40px 6%;
+            background: #0f5f50; color: #DCEAE6;
+        }
+        .footer-col {
+            flex: 1; min-width: 200px;
+            display: flex; flex-direction: column; align-items: center;
+            gap: 8px; text-align: center;
+        }
+        .footer-col h4 { color: #F27C38; font-size: 16px; }
+        .footer-col p { font-size: 14px; line-height: 1.8; }
+
+        /* ====== 详情页（点击卡片进入的独立页面） ====== */
+        .detail-page { display: none; padding: 30px 6%; max-width: 800px; margin: 0 auto; }
+        .detail-page.active { display: block; }
+        .list-page.active { display: block; }
+        .back {
+            display: inline-block; margin-bottom: 20px; padding: 10px 20px;
+            background: #008B74; color: #fff; border: none;
+            border-radius: 10px; cursor: pointer; font-size: 15px;
+        }
+        .d-img { height: 300px; border-radius: 18px; margin-bottom: 22px; }
+        .detail-page h2 { color: #008B74; text-align: center; margin-bottom: 16px; }
+        .detail-page p { font-size: 16px; line-height: 1.9; color: #444; margin: 12px 0; }
+        .detail-page .addr { color: #F27C38; font-weight: 600; }
+
+        @media (max-width: 768px) {
+            .header { flex-direction: column; gap: 14px; }
+            .nav-list { gap: 20px; }
+            .banner-text h1 { font-size: 32px; letter-spacing: 4px; }
+            .card { flex: 0 0 100%; }
+            .footer { flex-direction: column; align-items: center; }
+            .d-img { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+<!-- 列表页 -->
+    <div class="list-page" id="listPage">
+
+        <header class="header">
+            <div class="logo">🐼 安逸成都</div>
+            <nav>
+                <ul class="nav-list">
+                    <li><a href=" ">首页</a ></li>
+                    <li><a href="#sights">景点</a ></li>
+                    <li><a href="#foods">美食</a ></li>
+                    <li><a href="#about">关于</a ></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="banner" id="home">
+            <div class="banner-text">
+                <h1>安逸成都</h1>
+                <p>一座来了就不想离开的城市 · 熊猫故里 · 古街茶香 · 川味烟火</p >
+            </div>
+        </section>
+
+        <section class="section" id="sights">
+            <h2 class="section-title">特色景点</h2>
+            <div class="card-list">
+                <div class="card" onclick="goDetail('panda')">
+                    < img src="https://picsum.photos/seed/panda/480/300" alt="大熊猫基地">
+                    <div class="card-text">
+                        <h3>大熊猫繁育研究基地</h3>
+                        <p>国宝大熊猫的家园，看见软萌可爱的大熊猫与小熊猫。</p >
+                    </div>
+                </div>
+                <div class="card" onclick="goDetail('alley')">
+                    < img src="https://picsum.photos/seed/kuanzhai/480/300" alt="宽窄巷子">
+                    <div class="card-text">
+                        <h3>宽窄巷子</h3>
+                        <p>老成都民居建筑群，川西院落、盖碗茶与川式烟火。</p >
+                    </div>
+                </div>
+                <div class="card" onclick="goDetail('jinli')">
+                    < img src="https://picsum.photos/seed/jinli/480/300" alt="锦里古街">
+                    <div class="card-text">
+                        <h3>锦里古街</h3>
+                        <p>紧邻武侯祠，红灯笼夜景，小吃、川剧与三国文化。</p >
+                    </div>
+                </div>
+                <div class="card" onclick="goDetail('wuhou')">
+                    < img src="https://picsum.photos/seed/wuhou/480/300" alt="武侯祠">
+                    <div class="card-text">
+                        <h3>武侯祠</h3>
+                        <p>纪念诸葛亮的三国圣地，红墙竹影，历史厚重。</p >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="foods">
+            <h2 class="section-title">川味美食</h2>
+            <div class="card-list">
+                <div class="card food-card" onclick="goDetail('huoguo')">
+                    < img src="https://picsum.photos/seed/huoguo/480/300" alt="成都火锅">
+                    <div class="card-text">
+                        <h3>成都火锅</h3>
+                        <p>红汤翻滚、麻辣鲜香，一桌热辣撑起成都的夜。</p >
+                    </div>
+                </div>
+                <div class="card food-card" onclick="goDetail('chuanchuan')">
+                    < img src="https://picsum.photos/seed/chuanchuan/480/300" alt="串串香">
+                    <div class="card-text">
+                        <h3>串串香</h3>
+                        <p>一把竹签涮遍荤素，市井里最接地气的川味。</p >
+                    </div>
+                </div>
+                <div class="card food-card" onclick="goDetail('miantiao')">
+                    < img src="https://picsum.photos/seed/miantiao/480/300" alt="担担面">
+                    <div class="card-text">
+                        <h3>担担面</h3>
+                        <p>芽菜肉末浇上红油，一碗细腻劲道的老味道。</p >
+                    </div>
+                </div>
+                <div class="card food-card" onclick="goDetail('bingfen')">
+                    < img src="https://picsum.photos/seed/bingfen/480/300" alt="冰粉小吃">
+                    <div class="card-text">
+                        <h3>冰粉小吃</h3>
+                        <p>红糖水、糍粑与山楂，解辣消暑的清甜收尾。</p >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slogan" id="about">
+            <p>"少不入蜀，老不离川"——在成都，慢下来，喝杯茶，看熊猫，吃顿火锅，日子便安逸起来。</p >
+        </section>
+
+        <footer class="footer">
+            <div class="footer-col">
+                <h4>地址</h4>
+                <p>四川省成都市锦江区文旅大道 88 号</p >
+            </div>
+            <div class="footer-col">
+                <h4>联系</h4>
+                <p>电话：028-8888-8888<br>邮箱：hello@chengdu-tour.cn</p >
+            </div>
+            <div class="footer-col">
+                <h4>公众号</h4>
+                <p>搜索「安逸成都」<br>获取最新文旅攻略</p >
+            </div>
+        </footer>
+    </div>
+
+    <!-- 详情页：点卡片后切换到这里，内容由 JS 自动填充 -->
+    <div class="detail-page" id="detailPage">
+        <button class="back" onclick="goBack()">← 返回列表</button>
+        < img class="d-img" id="dImg" src="" alt="详情图">
+        <h2 id="dTitle"></h2>
+        <p id="dDesc1"></p >
+        <p id="dDesc2"></p >
+        <p class="addr" id="dAddr"></p >
+    </div>
+<script>
+    // 每个条目的详情数据：图片、标题、两段简介、地址/贴士
+    var data = {
+        panda: {
+            img: "https://picsum.photos/seed/panda/800/400",
+            title: "大熊猫繁育研究基地",
+            desc1: "成都大熊猫繁育研究基地，是中国实施大熊猫等濒危野生动物迁地保护工程的主要研究基地之一。",
+            desc2: "在这里可以看到幼年、成年大熊猫，圆滚滚十分可爱，还能偶遇小熊猫。最佳游览时间是早上，大熊猫更加活跃。",
+            addr: "📍地址：成都市成华区外北熊猫大道 1375 号"
+        },
+        alley: {
+            img: "https://picsum.photos/seed/kuanzhai/800/400",
+            title: "宽窄巷子",
+            desc1: "宽窄巷子由宽巷子、窄巷子、井巷子平行排列组成，全为青黛砖瓦的仿古四合院落。",
+            desc2: "这里保留老成都的市井文化，可以喝茶、采耳，品尝特色小吃，感受川西民居的独特魅力。",
+            addr: "📍地址：成都市青羊区金河路口宽窄巷子"
+        },
+        jinli: {
+            img: "https://picsum.photos/seed/jinli/800/400",
+            title: "锦里古街",
+            desc1: "锦里紧邻武侯祠，是一条仿古商业街，夜晚挂满红灯笼，氛围感拉满。",
+            desc2: "街上有三大炮、糖油果子等成都小吃，还可以看川剧变脸，感受浓厚的三国文化。",
+            addr: "📍地址：成都市武侯区武侯祠大街 231 号"
+        },
+        wuhou: {
+            img: "https://picsum.photos/seed/wuhou/800/400",
+            title: "武侯祠",
+            desc1: "武侯祠是纪念三国时期蜀汉丞相诸葛亮的祠堂，是国内最负盛名的三国遗迹博物馆。",
+            desc2: "红墙夹道竹影摇曳，是网红打卡点。馆内保存大量碑刻、塑像，历史厚重。",
+            addr: "📍地址：成都市武侯区武侯祠大街 231 号"
+        },
+        huoguo: {
+            img: "https://picsum.photos/seed/huoguo/800/400",
+            title: "成都火锅",
+            desc1: "成都火锅以牛油红汤为底，麻辣鲜香、层次丰富，毛肚、鸭肠、黄喉是经典涮菜。",
+            desc2: "三五好友围坐一桌，热气腾腾，是成都夜生活最有代表性的味道。",
+            addr: "📍推荐：春熙路、锦里周边老字号火锅店"
+        },
+        chuanchuan: {
+            img: "https://picsum.photos/seed/chuanchuan/800/400",
+            title: "串串香",
+            desc1: "各种荤素食材穿在竹签上，放进红油锅底涮煮，按签计数，丰俭由人。",
+            desc2: "相比火锅，串串香更随性市井，是成都人日常聚餐的热门选择。",
+            addr: "📍特色：干碟蘸料、油碟蘸料可选"
+        },
+        miantiao: {
+            img: "https://picsum.photos/seed/miantiao/800/400",
+            title: "担担面",
+            desc1: "担担面相传由挑担叫卖的小贩创制，面条劲道，浇上芽菜肉末与红油酱汁。",
+            desc2: "咸香微辣、臊子酥香，是成都街头经久不衰的经典面食。",
+            addr: "📍搭配：一碗面配一碗冰粉，解辣又爽口"
+        },
+        bingfen: {
+            img: "https://picsum.photos/seed/bingfen/800/400",
+            title: "冰粉小吃",
+            desc1: "冰粉由冰粉籽制成，晶莹爽滑，淋上红糖水，加入糍粑、山楂碎、花生碎、葡萄干。",
+            desc2: "冰凉清甜，是吃完麻辣火锅后来一碗的最佳收尾甜品。",
+            addr: "📍常见搭配：手搓冰粉、三鲜冰粉、糍粑冰粉"
+        }
+    };
+
+    // 进入详情页：填充图片、标题、简介，切换显示
+    function goDetail(id) {
+        var item = data[id];
+        document.getElementById("dImg").src = item.img;
+        document.getElementById("dTitle").innerText = item.title;
+        document.getElementById("dDesc1").innerText = item.desc1;
+        document.getElementById("dDesc2").innerText = item.desc2;
+        document.getElementById("dAddr").innerText = item.addr;
+        document.getElementById("listPage").style.display = "none";
+        document.getElementById("detailPage").classList.add("active");
+        window.scrollTo(0, 0);
+    }
+
+    // 返回列表页
+    function goBack() {
+        document.getElementById("detailPage").classList.remove("active");
+        document.getElementById("listPage").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+</script>
+</body>
+</html>
