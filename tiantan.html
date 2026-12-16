@@ -11,11 +11,11 @@
             box-sizing: border-box;
             font-family: "Microsoft Yahei", sans-serif;
         }
-        /* 和首页统一的国风底色 */
         body {
             background-color: #f7f1e3;
+            color: #333;
+            line-height: 1.8;
         }
-
         nav {
             background-color: #b82626;
             display: flex;
@@ -23,88 +23,205 @@
             align-items: center;
             padding: 14px 40px;
         }
-
         .logo {
             color: #FFDD88;
             font-size: 20px;
             font-weight: bold;
         }
-
         .nav-links a {
             color: #fff;
             text-decoration: none;
             margin-left: 36px;
-            font-size: 20px;
-            transition: 0.3s;
+            font-size: 18px;
         }
-
         .nav-links a:hover {
             color: #FFDD88;
         }
-        /* 加宽容器，减少留白，和太和殿一致 */
         .container {
             max-width: 1450px;
             margin: 40px auto;
             padding: 0 35px;
         }
-
-        h2 {
+        .container h2,
+        .container h3,
+        .container p,
+        .container .video-wrap,
+        .container .back {
             text-align: center;
+        }
+        .container ul {
+            display: inline-block;
+            text-align: left;
+            list-style-position: inside;
+        }
+        .container ul li {
+            font-size: 20px;
+        }
+        h2 {
             color: #b82626;
-            font-size: 30px;
+            font-size: 32px;
             margin-bottom: 24px;
         }
-
-        .main-img {
-            width: 100%;
-            border-radius: 10px;
-            margin-bottom: 26px;
-        }
-        /* 放大正文字体 */
-        p {
-            line-height: 1.8;
-            font-size: 25px;
-            color: #333;
-            margin-bottom: 16px;
-        }
-
         h3 {
             color: #b82626;
             margin: 28px 0 12px;
-            font-size: 25px;
+            font-size: 24px;
         }
-
-        ul {
-            margin-left: 24px;
-            line-height: 1.8;
-            color: #333;
-        }
-
-        .video-wrap {
-            margin: 45px 0;
-            text-align: center;
-        }
-
-        .video-wrap h3 {
+        p {
+            font-size: 20px;
             margin-bottom: 16px;
         }
-
+        .page-slider {
+            width: 92%;
+            max-width: 1300px;
+            margin: 0 auto 30px auto;
+            border-radius: 10px;
+            overflow: hidden;
+       }
+        .page-slider img {
+             width: 100%;
+             height: 680px;
+             object-fit: cover;
+             display: none;
+        }
+        .page-slider img.active {
+             display: block;
+        }
+        .video-wrap {
+            margin: 45px 0;
+        }
         video {
             width: 100%;
             border-radius: 10px;
         }
-
         .back {
             display: block;
-            text-align: center;
             margin-top: 40px;
             color: #b82626;
-            font-size: 20px;
+            font-size: 18px;
             text-decoration: none;
         }
-
         .back:hover {
             text-decoration: underline;
+        }
+        footer {
+            background-color: #b82626;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 16px;
+        }
+
+        .num-wrap {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0 36px;
+        }
+        .num-card {
+            flex: 1 1 220px;
+            max-width: 320px;
+            background-color: #fff;
+            border: 1px solid #b82626;
+            border-radius: 10px;
+            padding: 22px 16px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .num-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 16px #00000025;
+        }
+        .num-card .num {
+            font-size: 32px;
+            color: #b82626;
+            font-weight: bold;
+        }
+        .num-card span {
+            display: block;
+            font-size: 18px;
+            color: #555;
+            margin-top: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 36px;
+            background-color: #fff;
+        }
+        table th,
+        table td {
+            border: 1px solid #b82626;
+            padding: 12px 16px;
+            font-size: 19px;
+            text-align: center;
+        }
+        table th {
+            background-color: #b82626;
+            color: #fff;
+            font-weight: normal;
+        }
+        table td:first-child {
+            color: #b82626;
+        }
+        .tag-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 16px 0 24px;
+        }
+        .tag {
+            padding: 10px 24px;
+            border: 1px solid #b82626;
+            border-radius: 30px;
+            font-size: 19px;
+            color: #b82626;
+            transition: 0.3s;
+        }
+        .tag:hover {
+            background-color: #b82626;
+            color: #FFDD88;
+        }
+        .tip-box {
+            background-color: #fff;
+            border-left: 6px solid #b82626;
+            border-radius: 0 10px 10px 0;
+            padding: 22px 28px;
+            font-size: 20px;
+            line-height: 1.9;
+            color: #444;
+            margin-bottom: 36px;
+            text-align: left;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .gallery-item {
+            width: calc(25% - 12px);
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: 0.4s;
+        }
+        .gallery-item img:hover {
+            transform: scale(1.08);
+        }
+        audio {
+            width: 100%;
+            max-width: 900px;
+            margin: 10px auto 20px;
+            display: block;
         }
     </style>
 </head>
@@ -118,40 +235,112 @@
             <a href="jiaolou.html">故宫角楼</a >
         </div>
     </nav>
+
     <div class="container">
         <h2>天坛祈年殿</h2>
-        <!-- 祈年殿主图片 -->
-        <img class="main-img" src="images/tta.jpg" alt="天坛祈年殿实拍">
+        <div class="page-slider">
+            <img src="images/k1.jpg" alt="祈年殿全景" class="active">
+            <img src="images/k2.jpg" alt="祈年殿侧面">
+            <img src="images/k3.jpg" alt="祈年殿近景">
+            <img src="images/ttqnd.jpg" alt="祈年殿近景">
+        </div>
 
-        <p>祈年殿是天坛建筑群里最核心、最出名的建筑，也是中国古代祭天建筑的代表。三重檐圆形攒尖顶，铺着深蓝色琉璃瓦，象征浩瀚苍天，造型古朴优美，是世界上辨识度最高的中国古建之一。</p >
+        <p>祈年殿是北京天坛建筑群中最核心、知名度最高的标志性建筑，坐落于天坛北部的祈谷坛台基之上，是明清两代皇家专门用来举行祈谷大典的礼制建筑。天坛整体布局遵循“天圆地方”的传统宇宙观念，而祈年殿作为圆形三重檐建筑，是中国古代祭天文化、木构营造技艺与天文数理思想完美融合的杰作，同时天坛整体也被列入世界文化遗产名录，是我国现存规模最大、保存最为完整的古代祭天建筑群。</p >
+
+        <div class="num-wrap">
+            <div class="num-card">
+                <div class="num">38.2 米</div>
+                <span>建筑通高</span>
+            </div>
+            <div class="num-card">
+                <div class="num">24.2 米</div>
+                <span>底层直径</span>
+            </div>
+            <div class="num-card">
+                <div class="num">3 层</div>
+                <span>蓝色琉璃檐</span>
+            </div>
+            <div class="num-card">
+                <div class="num">1420 年</div>
+                <span>始建年代</span>
+            </div>
+        </div>
+
+        <h3>建筑参数一览</h3>
+        <table>
+            <tr>
+                <th>项目</th>
+                <th>形制与数据</th>
+                <th>象征寓意</th>
+            </tr>
+            <tr>
+                <td>始建年代</td>
+                <td>明永乐十八年（1420年）</td>
+                <td>随北京城同期建成</td>
+            </tr>
+            <tr>
+                <td>建筑通高</td>
+                <td>约 38.2 米</td>
+                <td>三重檐加鎏金宝顶</td>
+            </tr>
+            <tr>
+                <td>底层直径</td>
+                <td>约 24.2 米</td>
+                <td>圆形平面，象天</td>
+            </tr>
+            <tr>
+                <td>屋顶形制</td>
+                <td>三重檐圆形攒尖顶</td>
+                <td>天、地、人三才相叠</td>
+            </tr>
+            <tr>
+                <td>屋面材料</td>
+                <td>深蓝色琉璃瓦</td>
+                <td>象征苍穹青天</td>
+            </tr>
+            <tr>
+                <td>台基形制</td>
+                <td>三层圆形汉白玉须弥座</td>
+                <td>层层登高，寓意通天</td>
+            </tr>
+            <tr>
+                <td>核心结构</td>
+                <td>榫卯斗拱承托，不设正梁</td>
+                <td>全木构，不用一根铁钉</td>
+            </tr>
+        </table>
 
         <h3>建造与变迁历史</h3>
         <ul>
-            <li>明永乐十八年（1420年）初建，名字叫<strong>大祀殿</strong>，当时是方形大殿，天地合祭；</li>
-            <li>明嘉靖二十四年（1545年）拆除方殿，改建三重檐圆形大殿，命名为<strong>大享殿</strong>；</li>
-            <li>清乾隆十六年改名为<strong>祈年殿</strong>，专门用来举行祈谷仪式；</li>
-            <li>清光绪十五年（1889年）遭遇雷击，整座大殿完全烧毁；第二年按照原有形制、尺寸重新复原建造，我们现在看到的祈年殿就是这次重建留存下来的。</li>
+            <li>明永乐十八年（1420年），随北京城同步建成，最初建筑名为大祀殿，形制为方形大殿，用于天地合祭；</li>
+            <li>明嘉靖二十四年，朝廷改革祭祀制度，拆除原方形大祀殿，改建为三重檐圆形大殿，改名为大享殿；</li>
+            <li>清乾隆十六年，重新定名“祈年殿”，专门承担正月祈谷的祭祀功能；</li>
+            <li>清光绪十五年，祈年殿遭遇雷击，整座大殿被大火焚毁；</li>
+            <li>光绪二十二年，工匠严格按照旧有形制、尺寸与材料原样复建，也就是我们今天看到的祈年殿。</li>
         </ul>
 
-        <h3>它是如何保存至今的</h3>
-        <p>光绪重建之后，这座木构大殿历经百年风雨能够留存，离不开一代代的保护：</p >
-        <ul>
-            <li>民国时期就已经列为重点古物，禁止随意拆改；</li>
-            <li>新中国成立之后，多次开展大型修缮工程，对木构件做防虫、防腐、防火处理；</li>
-            <li>加装现代化监测设备，实时监控木材湿度、结构沉降；</li>
-            <li>1998年天坛列入世界文化遗产，有规范的遗产保护制度，严格控制周边环境，同时使用数字化扫描留存建筑数据，为后续修复留存依据。</li>
-        </ul>
+        <h3>建筑特色</h3>
+        <p>祈年殿采用三重檐圆形攒尖屋顶，从上至下全部铺设深蓝色琉璃瓦，蓝色象征苍天，契合古人对上天的认知。大殿坐落在三层圆形汉白玉须弥座台基上，台基层层抬高，凸显通天之意。殿内立柱排布暗藏传统天文历法：中心4根龙井柱代表一年四季；中层12根金柱代表一年十二个月份；外层12根檐柱代表一天十二个时辰；内外24根柱子合起来代表二十四节气，全部28根主柱对应天上二十八星宿，外围36根短柱对应三十六天罡，建筑设计将农耕历法、天文寓意全部融入木构之中。整座大殿没有一根铁钉，依靠榫卯结构咬合，是中国古代木结构建筑的经典范本。</p >
 
-        <h3>建筑寓意与特色</h3>
-        <p>祈年殿的柱子暗藏古人的天文思想：内部4根龙井柱代表一年四季；中层12根金柱代表一年12个月；外层12根檐柱代表一天十二个时辰，总共28根柱子对应天上二十八星宿，是中国古人“天人合一”思想的完美体现。</p >
+        <h3>立柱与天文寓意</h3>
+        <div class="tag-wrap">
+            <span class="tag">4 根龙井柱 · 春夏秋冬</span>
+            <span class="tag">12 根金柱 · 一年十二月</span>
+            <span class="tag">12 根檐柱 · 一天十二时辰</span>
+            <span class="tag">24 根合计 · 二十四节气</span>
+            <span class="tag">28 根 · 二十八星宿</span>
+            <span class="tag">36 根短柱 · 三十六天罡</span>
+        </div>
+        <div class="tip-box">
+            殿内正中四根最粗的龙井柱撑起上层屋顶，代表春夏秋冬四季；中层十二根金柱代表一年十二个月；外层十二根檐柱代表一天十二个时辰；中层与外围合计二十四根，对应二十四节气；全部二十八根主柱对应天上二十八星宿；外围三十六根短柱对应三十六天罡。古人的历法观念与星象观念，就这样被一根一根写进了建筑的骨架里。
+        </div>
 
-        <h3>古代使用功能</h3>
-        <p>每年正月上辛日，皇帝会亲自来到这里举行祈谷大典，向上天祈祷风调雨顺、五谷丰登，是古代皇家最重要的祭祀活动之一。</p >
+        <h3>古代礼制与使用功能</h3>
+        <p>祈年殿的核心功能是皇家祈谷祭祀。每年正月上辛日，皇帝会率领文武百官来到此处举行隆重的祈谷大典，向上天祈求风调雨顺、五谷丰登，保障全国农耕收成。祭祀流程严格按照古代礼制执行，是封建王朝重视农业、以农为本思想的集中体现。它和南侧的皇穹宇、圜丘坛在同一条南北中轴线之上，共同组成天坛完整的祭天礼制序列。</p >
 
-        <h3>文化传承价值</h3>
-        <p>祈年殿把古代礼制、天文、木结构营造技艺融合在一起，不只是一座建筑，更是华夏祭天文化的载体。现在它面向大众开放，向全世界展示中国独有的古建美学与传统祭祀文化。</p >
+        <h3>历史文化价值</h3>
+        <p>祈年殿不仅是一座建筑，更是中华传统祭祀文化、农耕文明、古代数理思想的载体。它巧妙把哲学、天文、礼制、建筑艺术融为一体，在全世界古代礼制建筑中独树一帜，时至今日依旧是北京的文化符号，承载着中国人敬畏自然、期盼丰收的古老情怀。</p >
 
-        <!-- 祈年殿讲解视频 -->
         <div class="video-wrap">
             <h3>祈年殿讲解视频</h3>
             <video controls>
@@ -160,7 +349,46 @@
             </video>
         </div>
 
+        <h3>祈年殿讲解音频</h3>
+        <p>配合视频一起收听，可以更完整地了解祈年殿的形制与历史。</p >
+        <audio controls src="audio/qinian.mp3">
+            浏览器不支持音频播放
+        </audio>
+
+        <h2>细节图集</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="images/t1.jpg" alt="祈年殿全景">
+            </div>
+            <div class="gallery-item">
+                <img src="images/t2.jpg" alt="祈年殿侧面">
+            </div>
+            <div class="gallery-item">
+                <img src="images/t3.jpg" alt="祈年殿近景">
+            </div>
+            <div class="gallery-item">
+                <img src="images/ttqnd.jpg" alt="祈年殿近景">
+            </div>
+        </div>
+
         <a href="index.html" class="back">← 返回首页</a >
     </div>
+
+    <script>
+        const slideImgs = document.querySelectorAll('.page-slider img');
+        let idx = 0;
+        function changeSlide(){
+            slideImgs[idx].classList.remove('active');
+            idx = (idx + 1) % slideImgs.length;
+            slideImgs[idx].classList.add('active');
+        }
+        setInterval(changeSlide,4000);
+    </script>
+
+    <footer>
+        <p>©2026 紫禁城古建筑文化宣传网站 版权所有</p >
+        <p>制作人员：XXX</p >
+        <p>联系方式：18ban</p >
+    </footer>
 </body>
 </html>

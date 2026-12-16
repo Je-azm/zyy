@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>太和殿</title>
+    <title>太和殿（金銮殿）</title>
     <style>
         * {
             margin: 0;
@@ -12,7 +11,11 @@
             box-sizing: border-box;
             font-family: "Microsoft Yahei", sans-serif;
         }
-
+        body {
+            background-color: #f7f1e3;
+            color: #333;
+            line-height: 1.8;
+        }
         nav {
             background-color: #b82626;
             display: flex;
@@ -20,141 +23,344 @@
             align-items: center;
             padding: 14px 40px;
         }
-
         .logo {
             color: #FFDD88;
             font-size: 20px;
             font-weight: bold;
         }
-
         .nav-links a {
             color: #fff;
             text-decoration: none;
             margin-left: 36px;
-            font-size: 17px;
-            transition: 0.3s;
+            font-size: 18px;
         }
-
         .nav-links a:hover {
             color: #FFDD88;
         }
-
         .container {
-            max-width: 1000px;
+            max-width: 1450px;
             margin: 40px auto;
-            padding: 0 20px;
+            padding: 0 35px;
         }
-
         h2 {
-            text-align: center;
             color: #b82626;
-            font-size: 30px;
+            font-size: 32px;
             margin-bottom: 24px;
+            text-align: center;
         }
-
-        .main-img {
+        h3 {
+            color: #b82626;
+            margin: 28px 0 12px;
+            font-size: 24px;
+        }
+        .section h2 {
+            font-size: 28px;
+            text-align: left;
+            border-left: 6px solid #b82626;
+            padding-left: 14px;
+        }
+        p {
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+        .section {
+            margin-bottom: 60px;
+        }
+        .row {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .row.reverse {
+            flex-direction: row-reverse;
+        }
+        .row .text {
+            flex: 1;
+        }
+        .row .img-box {
+            flex: 1;
+        }
+        .row img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px #00000026;
+        }
+        .page-slider {
             width: 100%;
             border-radius: 10px;
             margin-bottom: 26px;
         }
-
-        p {
-            line-height: 1.8;
-            font-size: 20px;
-            color: #333;
-            margin-bottom: 16px;
+        .page-slider img {
+            width: 100%;
+            height: auto;
+            display: none;
         }
-
-        h3 {
+        .page-slider img.active {
+            display: block;
+        }
+        .card-wrap {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .info-card {
+            flex: 1;
+            min-width: 200px;
+            background: #fff;
+            padding: 24px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(184, 38, 38, 0.12);
+            transition: 0.3s;
+        }
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 24px rgba(184, 38, 38, 0.2);
+        }
+        .info-card .num {
+            font-size: 34px;
             color: #b82626;
-            margin: 28px 0 12px;
-            font-size: 22px;
+            font-weight: bold;
+            line-height: 1.2;
         }
-
-        ul {
-            margin-left: 24px;
-            line-height: 1.8;
-            color: #333;
+        .info-card p {
+            font-size: 17px;
+            margin-bottom: 0;
+            color: #7a6a5a;
         }
-
+        .beast-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .beast-item {
+            padding: 10px 18px;
+            background: #fff;
+            border: 1px solid #b82626;
+            color: #b82626;
+            border-radius: 30px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        .beast-item:hover {
+            background: #b82626;
+            color: #fff;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .gallery-item {
+            width: calc(25% - 12px);
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: 0.4s;
+        }
+        .gallery-item img:hover {
+            transform: scale(1.08);
+        }
         .video-wrap {
             margin: 45px 0;
             text-align: center;
         }
-
-        .video-wrap h3 {
-            margin-bottom: 16px;
-        }
-
         video {
             width: 100%;
             border-radius: 10px;
         }
-
         .back {
             display: block;
-            text-align: center;
             margin-top: 40px;
+            text-align: center;
             color: #b82626;
-            font-size: 20px;
+            font-size: 18px;
             text-decoration: none;
         }
-
         .back:hover {
             text-decoration: underline;
         }
+        footer {
+            background-color: #b82626;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 16px;
+        }
+        @media (max-width: 768px) {
+            .row, .row.reverse {
+                flex-direction: column;
+            }
+            .gallery-item {
+                width: calc(50% - 8px);
+            }
+            nav {
+                padding: 12px 16px;
+            }
+            .nav-links a {
+                margin-left: 12px;
+                font-size: 14px;
+            }
+        }
     </style>
 </head>
-
 <body>
     <nav>
         <div class="logo">紫禁城古建</div>
         <div class="nav-links">
-            <a href=" ">首页</a>
-            <a href="taihe.html">太和殿</a>
-            <a href="tiantan.html">天坛祈年殿</a>
-            <a href="jiaolou.html">故宫角楼</a>
+            <a href=" ">首页</a >
+            <a href="taihe.html">太和殿</a >
+            <a href="tiantan.html">天坛祈年殿</a >
+            <a href="jiaolou.html">故宫角楼</a >
         </div>
     </nav>
+
     <div class="container">
         <h2>太和殿（金銮殿）</h2>
-        <!-- 太和殿主图片 -->
-        <img class="main-img" src="images/thd1.jpg" alt="太和殿实拍">
 
-            <p>太和殿，民间俗称“金銮殿”，坐落于紫禁城中轴线最核心位置，是故宫里等级最高、体量最大的一座大殿，也是我国现存规模最大的古代木结构殿堂，代表着中国古代宫殿建筑的最高水准。</p>
+        <div class="page-slider">
+            <img src="images/thd.jpg" alt="太和殿全景" class="active">
+            <img src="images/thd1.jpg" alt="太和殿侧面">
+            <img src="images/taihe2.jpg" alt="太和殿近景">
+            <img src="images/taihe3.jpg" alt="太和殿近景">
+        </div>
 
-            <h3>建造与变迁历史</h3>
-            <p>太和殿始建于明永乐十八年（1420年），最初定名<strong>奉天殿</strong>，是紫禁城最早完工的一批建筑。它命运坎坷，历史上多次遭雷击失火而焚毁：</p>
-            <ul>
-                <li>明嘉靖年间烧毁后重建，改名为<strong>皇极殿</strong>；</li>
-                <li>明末战乱再次受损；</li>
-                <li>清顺治二年重新命名为太和殿；</li>
-                <li>康熙三十四年再次大规模重建，也就是我们如今看到的这座大殿。</li>
-            </ul>
-            <p>几百年来，它一次次焚毁、一次次复建，工匠代代传承营造技艺，才让这座至高的大殿保留至今。</p>
-
-            <h3>建筑特色</h3>
-            <p>太和殿采用古建筑最高等级的<strong>重檐庑殿顶</strong>，铺满明黄色琉璃瓦，象征皇权至高无上。大殿下方是三层巨大的汉白玉须弥座台基，俗称“三台”，台基上上千个石雕龙头作为排水口，雨天会出现著名的“千龙吐水”景观。殿内摆放蟠龙金漆宝座，上方悬挂牌匾，处处彰显皇家礼制。
-            </p>
-
-            <h3>古代使用功能</h3>
-            <p>这里并不是皇帝日常上朝理政的地方，而是举办国家级盛大典礼的场所。新皇帝登基、皇帝大婚、册立皇后、元旦、冬至、皇帝万寿节等重大庆典，都会在太和殿举行仪式，百官在此行礼朝贺。</p>
-
-            <h3>文化传承价值</h3>
-            <p>太和殿凝聚了榫卯木作、石雕、彩画、琉璃烧制等多种传统工艺。它严格遵循中国古代礼制、阴阳五行、对称美学思想，是中华宫殿文化的缩影。现在作为世界文化遗产的一部分，它不再承担皇家仪式功能，变成向全世界展示中国古建文化、传承古代营造技艺的重要载体，供后人研究、参观学习。
-            </p>
-
-            <!-- 太和殿介绍视频 -->
-            <div class="video-wrap">
-                <h3>太和殿讲解视频</h3>
-                <video controls>
-                    <source src="images/thdd.mp4" type="video/mp4">
-                    浏览器不支持视频播放
-                </video>
+        <div class="section">
+            <h2>建筑概况</h2>
+            <div class="row">
+                <div class="text">
+                    <p>太和殿，俗称金銮殿，是北京故宫紫禁城等级最高、规模最大、规制最严格、装饰最华丽的皇家正殿，坐落于故宫中轴线最核心位置，是明清两代皇权的象征，也是中国现存体量最大、工艺最精湛的木质结构古建筑。殿名“太和”取自《周易》“保合太和，乃利贞”，寓意天地万物和谐统一、国运安定、天下太平。</p >
+                </div>
+                <div class="img-box">
+                    <img src="images/taihe3.jpg" alt="太和殿全景">
+                </div>
             </div>
+            <div class="card-wrap">
+                <div class="info-card">
+                    <div class="num">27m</div>
+                    <p>建筑总高度</p >
+                </div>
+                <div class="info-card">
+                    <div class="num">2380㎡</div>
+                    <p>建筑面积</p >
+                </div>
+                <div class="info-card">
+                    <div class="num">11间</div>
+                    <p>面阔开间</p >
+                </div>
+                <div class="info-card">
+                    <div class="num">1420年</div>
+                    <p>始建年代</p >
+                </div>
+            </div>
+        </div>
 
-            <a href="index.html" class="back">← 返回首页</a>
+        <div class="section">
+            <h2>历史沿革</h2>
+            <div class="row reverse">
+                <div class="text">
+                    <p>太和殿始建于明永乐十八年（1420年），最初名为奉天殿，是紫禁城建成最早的核心大殿。明代期间多次遭遇雷击火灾、损毁重建，先后更名皇极殿。清朝顺治二年正式定名太和殿，如今我们所见的建筑形制，为清代康熙三十四年（1695年）重建定型，保留了明清最高规格的宫殿营造技艺。</p >
+                </div>
+                <div class="img-box">
+                    <img src="images/thd1.jpg" alt="三台远景">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>三台与千龙吐水</h2>
+            <div class="row">
+                <div class="text">
+                    <p>太和殿整体坐落在三层汉白玉须弥座台基之上，俗称“三台”，台基洁白恢弘，衬托大殿高耸威严。台基栏杆望柱下方一共雕刻了1142只螭首排水口，每到下雨的时候，雨水会从螭首口中喷涌而出，形成著名的“千龙吐水”奇观，是古代顶尖的排水工程设计。</p >
+                </div>
+                <div class="img-box">
+                    <img src="images/222.jpg" alt="千龙吐水">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>屋脊十瑞兽（全国独一份）</h2>
+            <p>太和殿屋顶垂脊安放十只瑞兽，是国内古建筑唯一满配十兽的建筑，代表最高皇家等级，依次为：</p >
+            <div class="beast-box">
+                <span class="beast-item">龙</span>
+                <span class="beast-item">凤</span>
+                <span class="beast-item">狮子</span>
+                <span class="beast-item">天马</span>
+                <span class="beast-item">海马</span>
+                <span class="beast-item">狻猊</span>
+                <span class="beast-item">押鱼</span>
+                <span class="beast-item">獬豸</span>
+                <span class="beast-item">斗牛</span>
+                <span class="beast-item">行什</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>殿内陈设</h2>
+            <div class="row reverse">
+                <div class="text">
+                    <p>殿内竖立七十二根金丝楠木巨柱支撑屋顶。正中安放雕龙髹金帝王宝座，宝座上方是蟠龙藻井，巨龙倒悬、口衔宝珠。上方匾额为乾隆御笔“建极绥猷”，寓意帝王建立法度、安抚天下。这里的每一处雕刻、彩绘，都是古代宫廷艺术的精华。</p >
+                </div>
+                <div class="img-box">
+                    <img src="images/49b66267a4d7dea0735e9a6a5c3c72c9.jpg" alt="太和殿内景龙椅">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>细节图集</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="images/111.jpg" alt="全景">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/e979913270fd075c82d9bda801619dd8.jpg" alt="侧面">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/333.jpg" alt="近景">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/444.jpg" alt="细节">
+                </div>
+            </div>
+        </div>
+
+        <div class="video-wrap">
+            <h3>太和殿讲解视频</h3>
+            <video controls>
+                <source src="images/thdd.mp4" type="video/mp4">
+                浏览器不支持视频播放
+            </video>
+        </div>
+
+        <a href="index.html" class="back">← 返回首页</a >
     </div>
-</body>
 
+    <script>
+        const slideImgs = document.querySelectorAll('.page-slider img');
+        let idx = 0;
+
+        function changeSlide() {
+            slideImgs[idx].classList.remove('active');
+            idx = (idx + 1) % slideImgs.length;
+            slideImgs[idx].classList.add('active');
+        }
+
+        setInterval(changeSlide, 4000);
+    </script>
+
+    <footer>
+        <p>©2026 紫禁城古建筑文化宣传网站 版权所有</p >
+        <p>制作人员：xxxxx</p >
+        <p>联系方式：18班  2823359270@qq.com</p >
+    </footer>
+</body>
 </html>

@@ -12,9 +12,10 @@
             font-family: "Microsoft Yahei", sans-serif;
         }
         body {
-            background-color: #f7f1e3;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.8;
         }
-
         nav {
             background-color: #b82626;
             display: flex;
@@ -22,20 +23,17 @@
             align-items: center;
             padding: 14px 40px;
         }
-
         .logo {
             color: #FFDD88;
-            font-size: 20px;
+            font-size: 25px;
             font-weight: bold;
         }
         .nav-links a {
             color: #fff;
             text-decoration: none;
             margin-left: 36px;
-            font-size: 18px;
-            transition: 0.3s;
+            font-size: 25px;
         }
-
         .nav-links a:hover {
             color: #FFDD88;
         }
@@ -44,62 +42,187 @@
             margin: 40px auto;
             padding: 0 35px;
         }
-
-        h2 {
+        .container h2,
+        .container h3,
+        .container p,
+        .container .video-wrap,
+        .container .back {
             text-align: center;
+        }
+        .container ul {
+            width: auto;
+            max-width: 1080px;
+            margin: 0 auto 18px;
+            text-align: center;
+            list-style: none;
+        }
+        .container ul li {
+            font-size: 20px;
+            line-height: 1.9;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+        h2 {
             color: #b82626;
             font-size: 32px;
             margin-bottom: 24px;
-        }
-
-        .main-img {
-            width: 100%;
-            border-radius: 10px;
-            margin-bottom: 26px;
-        }
-        p {
-            line-height: 1.8;
-            font-size: 25px;
-            color: #333;
-            margin-bottom: 16px;
         }
         h3 {
             color: #b82626;
             margin: 28px 0 12px;
             font-size: 24px;
         }
-
-        ul {
-            margin-left: 24px;
-            line-height: 1.8;
-            color: #333;
-            font-size:18px;
+        p {
+            font-size: 20px;
+            margin-bottom: 18px;
         }
-
+        .page-slider {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 26px;
+        }
+        .page-slider img {
+            width: 100%;
+            height: auto;
+            display: none;
+        }
+        .page-slider img.active {
+            display: block;
+        }
         .video-wrap {
             margin: 45px 0;
-            text-align: center;
         }
-
-        .video-wrap h3 {
-            margin-bottom: 16px;
-        }
-
         video {
             width: 100%;
             border-radius: 10px;
         }
         .back {
             display: block;
-            text-align: center;
             margin-top: 40px;
             color: #b82626;
             font-size: 18px;
             text-decoration: none;
         }
-
         .back:hover {
             text-decoration: underline;
+        }
+        footer {
+            background-color: #b82626;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 16px;
+        }
+        .container p {
+            max-width: 1080px;
+            margin: 0 auto 18px;
+            text-align: center;
+        }
+        .lead {
+            max-width: 1080px;
+            margin: 0 auto 26px;
+            text-align: center;
+            color: #6a5b4c;
+            font-size: 17px;
+            letter-spacing: 2px;
+        }
+        h2::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #b82626;
+            margin: 14px auto 0;
+        }
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d8c6ae, transparent);
+            margin: 46px 0;
+        }
+        .num-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 26px 0 10px;
+        }
+        .num-card {
+            flex: 0 1 220px;
+            background: #fdf9f1;
+            border-top: 3px solid #b82626;
+            border-radius: 10px;
+            padding: 22px 16px;
+            text-align: center;
+            box-shadow: 0 8px 22px rgba(120, 60, 30, 0.10);
+            transition: all 0.32s ease;
+        }
+        .num-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 34px rgba(120, 60, 30, 0.18);
+        }
+        .num-card b {
+            display: block;
+            color: #b82626;
+            font-size: 32px;
+            font-family: Georgia, serif;
+            line-height: 1.2;
+        }
+        .num-card span {
+            display: block;
+            color: #7a6a5a;
+            font-size: 15px;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+        .beast-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 22px 0 8px;
+        }
+        .beast {
+            padding: 10px 20px;
+            background: #fdf9f1;
+            border: 1px solid #e3cdb8;
+            border-radius: 30px;
+            color: #8d1717;
+            font-size: 17px;
+            box-shadow: 0 6px 16px rgba(120, 60, 30, 0.08);
+            transition: all 0.28s ease;
+        }
+        .beast:hover {
+            background: #b82626;
+            color: #FFDD88;
+            transform: translateY(-4px);
+        }
+        .tip-box {
+            max-width: 1080px;
+            margin: 22px auto;
+            padding: 18px 24px;
+            background: rgba(184, 38, 38, 0.06);
+            border-left: 4px solid #b82626;
+            border-radius: 0 10px 10px 0;
+            color: #7a3b32;
+            font-size: 16.5px;
+            text-align: center;
+        }
+        @media (max-width: 820px) {
+            nav {
+                padding: 12px 16px;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .nav-links a {
+                margin: 0 10px;
+                font-size: 16px;
+            }
+            h2 { font-size: 24px; }
+            h3 { font-size: 20px; }
+            p, .container ul li { font-size: 17px; }
+            .num-card { flex: 1 1 44%; }
         }
     </style>
 </head>
@@ -113,31 +236,90 @@
             <a href="jiaolou.html">故宫角楼</a >
         </div>
     </nav>
+
     <div class="container">
         <h2>故宫角楼</h2>
-        <img class="main-img" src="images/jl.jpg" alt="故宫角楼实拍">
+        <p class="lead">紫禁城墙四隅 · 九梁十八柱七十二脊 · 中国古建筑里最精巧的转角</p >
 
-        <p>故宫角楼坐落在紫禁城城墙的四个转角处，四座角楼造型一模一样，精巧玲珑。它没有一般城楼厚重方正的样子，是故宫最有巧思、最适合拍照打卡的古建筑。</p >
+        <div class="page-slider">
+            <img src="images/j11.jpg" alt="故宫角楼全景" class="active">
+            <img src="images/j2.jpg" alt="角楼与筒子河">
+            <img src="images/j3.jpg" alt="角楼三重檐">
+            <img src="images/j11.jpg" alt="角楼黄昏">
+        </div>
 
-        <h3>建造与变迁历史</h3>
+        <p>故宫角楼一共四座，分别矗立在紫禁城宫城城墙的东南、东北、西南、西北四个转角上，明永乐十八年（1420年）与整座宫城同期落成，四座形制相同、彼此对称，远远望去像四颗嵌在红墙上的玲珑明珠。</p >
+
+        <p>它最初并不是为观景或居住而建，而是城防体系中的瞭望岗亭。城墙在转角处两两相交，最容易开裂、也最不好收头，工匠便在四个墙角各起一座小建筑，把两段墙体牢牢咬合在一起。也正因为它站的位置尴尬——紧贴墙角、两面是墙、基地狭小——才被逼出了一套完全不同于常规殿宇的屋顶形制。</p >
+
+        <div class="num-row">
+            <div class="num-card"><b>4</b><span>城墙四隅 · 各一座</span></div>
+            <div class="num-card"><b>28</b><span>翼角（枚）</span></div>
+            <div class="num-card"><b>72</b><span>屋脊（条）</span></div>
+            <div class="num-card"><b>1420</b><span>始建年代</span></div>
+        </div>
+
+        <h3>四座角楼的位置与由来</h3>
         <ul>
-            <li>始建于明永乐十八年（1420年），和紫禁城同期完工；</li>
-            <li>明清两代经历多次修缮，战乱中也曾受损；</li>
-            <li>新中国成立后多次保护性维修，保留原始木构形制；</li>
-            <li>如今我们看到的角楼，完整保留了明代最初的造型设计。</li>
+            <li>四座角楼与紫禁城城墙同建于明永乐十八年（1420年），是宫城最早完工的一批建筑之一；</li>
+            <li>四座分据宫城东南、东北、西南、西北四个墙角，彼此对称，围合出完整的宫城轮廓；</li>
+            <li>每座角楼都紧贴城墙转角，一半压在城墙上、一半悬挑出去，是城防与建筑的结合体；</li>
+            <li>明清两代随宫城一同修缮，屋面琉璃瓦与檐下彩画屡经补绘，但形制始终未改；</li>
+            <li>故宫博物院成立后，四座角楼作为宫城边界的重要组成被整体保护，成为筒子河边最著名的取景对象。</li>
         </ul>
 
-        <h3>建筑特色：九梁十八柱、七十二条脊</h3>
-        <p>角楼最出名的特点就是“九梁十八柱、七十二条脊”，结构极其复杂。它是十字脊重檐歇山顶，层层叠叠，屋顶有很多个小坡面，却没有一颗钉子外露，全部依靠榫卯咬合。从任何一个角度看过去，轮廓都很好看，没有呆板的死角。</p >
+        <div class="divider"></div>
 
-        <h3>古代使用功能</h3>
-        <p>角楼最初的作用是瞭望警戒，守城士兵在这里巡查四周，观察城墙外动静，属于防御设施。但它并不像普通箭楼那样开很多箭窗，所以兼顾防御和皇家园林的美观，是实用性和艺术性结合的典范。</p >
+        <h3>形制：九十度的转角怎么盖房子</h3>
+        <p>中国古建筑讲究一条正脊贯通到底，可这条正脊摆在墙角的基地上，无论朝哪一面墙都别扭：顺着这面墙，就会顶到另一面墙。于是工匠索性不设长正脊，改让<b>多组歇山顶互相穿插、勾连咬合</b>，使屋顶朝两个方向同时展开，在极有限的基地上做到四面完整、八面可观。</p >
+
+        <p>远远看去，角楼像一座三层楼阁，其实它由三重檐层层叠起：上檐最小、位置最高，收于鎏金宝顶之下；中檐与上下两檐错落咬合，向两个方向同时探出；下檐最宽、离人最近，檐下斗拱密布、彩画满饰，把两段城墙稳稳衔接在一起。三层檐并非简单对齐叠放，而是彼此错开、犬牙相扣，才有了那种轻盈又繁复的轮廓。</p >
+
+        <h3>九梁十八柱七十二脊</h3>
+        <p>民间常说角楼是“<b>九梁十八柱七十二条脊</b>”，这句俗语听上去像精确的构件清单，其实是后人对它复杂程度的概括说法，不同文献对具体数目的解释并不完全一致，但都在说明同一件事：这座小楼的梁架已经复杂到必须编成口诀、靠师徒口传才记得住。</p >
+
+        <div class="beast-row">
+            <span class="beast">壹 · 上檐</span>
+            <span class="beast">贰 · 中檐</span>
+            <span class="beast">叁 · 下檐</span>
+            <span class="beast">肆 · 正脊</span>
+            <span class="beast">伍 · 垂脊</span>
+            <span class="beast">陆 · 翼角</span>
+        </div>
+
+        <div class="tip-box">上檐收顶、最见精神；中檐向两侧舒展，是屋顶从“一条线”变成“一个面”的关键过渡；下檐最宽最稳，压住整座小楼的重心；正脊短促、垂脊交错，多组歇山勾连咬合；二十八枚翼角自檐口向外高高翘起，四个方向都均衡对称，所以无论站在哪一面看，画面都成立。</div>
+
+        <h3>技艺：不用一根铁钉</h3>
+        <p>角楼的梁、柱、檩、椽之间全部以<b>榫卯</b>咬合，交接处严丝合缝，屋顶的荷载通过层层斗拱一级一级传到柱身，整座建筑没有靠铁件硬性加固，全靠木构本身的咬合受力。</p >
+
+        <p>很多人以为角楼里面是两层甚至三层楼，走进去才发现既无楼梯、也无分层楼板。它采用<b>减柱造</b>技法，把内部立柱减到最少，里面是一个通高的完整空间——外面看是重重楼阁，里面却空灵通透，这正是它最容易被误会的地方。</p >
+
+        <h3>四面都好看：二十八枚翼角</h3>
+        <p>角楼一共二十八枚向外舒展的翼角，围绕建筑均匀排布。因为屋顶朝两个方向同时展开又互为镜像，所以无论站在东南西北哪一面，看到的画面都均衡协调，这在强调正立面的中国古建筑里极为罕见。</p >
+
+        <p>太和殿的美是站在中轴线上、正面朝南才成立的美；角楼的美没有指定机位，绕着它走一圈，每一格画面都能成立。它不是“一个形状从四个角度被看见”，而是四个形状被缝在了一起。</p >
+
+        <div class="divider"></div>
+
+        <h3>筒子河上的第二个角楼</h3>
+        <p>四座角楼都紧邻环绕宫城的筒子河。河面平静的时候，飞檐、宝顶连同整片黄瓦都会完整地映进水里，虚实相映；日出与黄昏时分，斜光把琉璃瓦照得发亮，倒影也随之泛出暖色，是故宫最经典的画面之一。</p >
+
+        <p>沿河缓步而行，能看到角楼静静立在城墙尽头，背后是连绵的柳树与灰色城墙。它没有主殿的喧闹与仪仗，只安静地守着一个转角，却把整座紫禁城的轮廓收束得恰到好处。</p >
+
+        <h3>什么时候最好看</h3>
+        <ul>
+            <li>清晨与黄昏，斜光打在琉璃瓦上，翼角轮廓最清晰；</li>
+            <li>雨后或初雪，屋面颜色与天空对比最强，画面最干净；</li>
+            <li>蓝调时刻（日落后半小时），角楼亮灯而天空仍蓝，最适合拍摄；</li>
+            <li>冬季河面结冰、夏季柳色浓绿，是两种完全不同的气氛；</li>
+            <li>沿筒子河步道可绕行观景，不必进入宫城也能看全四座角楼。</li>
+        </ul>
 
         <h3>文化传承价值</h3>
-        <p>角楼代表了古代工匠超高的木结构设计能力。复杂的屋顶布局体现中式对称美学，红墙、黄瓦、蓝天搭配起来画面极具国风美感，现在是故宫标志性景观，也是很多摄影爱好者最喜欢拍摄的古建。</p >
+        <p>角楼是紫禁城里<b>“以小见大”</b>的典范：论体量它远不及三大殿，论工艺它却把木构营造的极限推到了极致。它把城防功能、结构科学与皇家审美三件事合成了一件作品，也让后人得以看到古代工匠在“没有空间的地方”如何用最繁复的屋顶做出最轻盈的姿态。</p >
 
         <div class="video-wrap">
-            <h3>故宫角楼讲解视频</h3>
+            <h3>角楼讲解视频</h3>
             <video controls>
                 <source src="images/jlsp.mp4" type="video/mp4">
                 浏览器不支持视频播放
@@ -146,5 +328,22 @@
 
         <a href="index.html" class="back">← 返回首页</a >
     </div>
+
+    <script>
+        const slideImgs = document.querySelectorAll('.page-slider img');
+        let idx = 0;
+        function changeSlide(){
+            slideImgs[idx].classList.remove('active');
+            idx = (idx + 1) % slideImgs.length;
+            slideImgs[idx].classList.add('active');
+        }
+        setInterval(changeSlide,4000);
+    </script>
+
+    <footer>
+        <p>©2026 紫禁城古建筑文化宣传网站 版权所有</p >
+        <p>制作人员：xxxxx</p >
+        <p>联系方式：18班  2823359270@qq.com</p >
+    </footer>
 </body>
 </html>
